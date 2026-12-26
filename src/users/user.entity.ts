@@ -1,11 +1,14 @@
 import { Expose } from 'class-transformer';
+import { Task } from './../tasks/task.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Role } from './role.enum';
 
 @Entity()
 export class User {
@@ -31,4 +34,12 @@ export class User {
   @UpdateDateColumn()
   @Expose()
   updatedAt: Date;
+
+  @OneToMany(() => Task, (task) => task.user)
+  @Expose()
+  tasks: Task[];
+
+  @Column('text', { array: true, default: [Role.USER] })
+  @Expose()
+  roles: Role[];
 }

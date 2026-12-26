@@ -33,6 +33,11 @@ Content-Type: {{contentType}}
 GET {{baseUrl}}/auth/profile
 Authorization: Bearer {{accessToken}}
 
+### Admin only
+GET {{baseUrl}}/auth/admin
+Authorization: Bearer {{accessToken}}
+
+
 ### Get all tasks
 # @name getAllTasks
 GET {{baseUrl}}/tasks?limit=2&offset=0

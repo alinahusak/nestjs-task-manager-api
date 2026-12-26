@@ -22,6 +22,8 @@ export class CreateTaskDto {
   @IsEnum(TaskStatus)
   status: TaskStatus;
 
+  userId: string;
+
   @IsOptional()
   @ValidateNested({ each: true })
   @Type(() => CreateTaskLabelDto)

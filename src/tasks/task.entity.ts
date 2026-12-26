@@ -1,9 +1,11 @@
+import { User } from './../users/user.entity';
 import {
-  Column,
-  CreateDateColumn,
   Entity,
-  OneToMany,
+  Column,
   PrimaryGeneratedColumn,
+  ManyToOne,
+  OneToMany,
+  CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { TaskStatus } from './task.model';
@@ -33,6 +35,12 @@ export class Task {
     default: TaskStatus.OPEN,
   })
   status: TaskStatus;
+
+  @Column()
+  userId: string;
+
+  @ManyToOne(() => User, (user) => user.tasks, { nullable: false })
+  user: User;
 
   @OneToMany(() => TaskLabel, (label) => label.task, {
     cascade: true,
