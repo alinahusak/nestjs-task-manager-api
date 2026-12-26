@@ -5,6 +5,9 @@
 ### The basic request
 GET {{baseUrl}}
 
+### Health check
+GET {{baseUrl}}/health
+
 ### Register
 # @name register
 POST {{baseUrl}}/auth/register
