@@ -6,7 +6,24 @@
 GET {{baseUrl}}
 
 ### Get all tasks
-GET {{baseUrl}}/tasks
+# @name getAllTasks
+GET {{baseUrl}}/tasks?limit=2&offset=0
+
+### Get all in progress tasks
+# @name getAllInProgress
+GET {{baseUrl}}/tasks?status=IN_PROGRESS
+
+### Get all with search query
+# @name getAllWithSearch
+GET {{baseUrl}}/tasks?search=Nest
+
+### Get all filtered by labels
+# @name getAllFilteredByLabels
+GET {{baseUrl}}/tasks?labels=urgent,bug
+
+### Get all sorted
+# @name getAllSorted
+GET {{baseUrl}}/tasks?sortBy=status&sortOrder=ASC
 
 ### Get one task
 GET {{baseUrl}}/tasks/{{taskId}}
@@ -19,7 +36,12 @@ Content-Type: {{contentType}}
 {
   "title": "Learn NestJS",
   "description": "Complete the NestJS course",
-  "status": "OPEN"
+  "status": "OPEN",
+  "labels": [
+    {
+      "name": "urgent"
+    }
+  ]
 }
 
 ### Set the task id
@@ -39,7 +61,10 @@ PATCH {{baseUrl}}/tasks/{{taskId}}
 Content-Type: {{contentType}}
 
 {
-  "status": "IN_PROGRESS"
+  "status": "IN_PROGRESS",
+  "labels": [{
+    "name": "done"
+  }]
 }
 
 ### Invalid status transition
@@ -49,6 +74,23 @@ Content-Type: {{contentType}}
 {
   "status": "OPEN"
 }
+
+### Add specific labels to task
+# @name addLabels
+POST {{baseUrl}}/tasks/{{taskId}}/labels
+Content-Type: {{contentType}}
+
+[
+  {"name": "prioritized"},
+  {"name": "bug"}
+]
+
+### Remove specific labels from task
+# @name removeLabels
+DELETE {{baseUrl}}/tasks/{{taskId}}/labels
+Content-Type: {{contentType}}
+
+["prioritized", "bug"]
 
 ### Deleting a task
 DELETE {{baseUrl}}/tasks/{{taskId}}

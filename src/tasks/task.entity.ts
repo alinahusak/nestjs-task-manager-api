@@ -2,10 +2,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { TaskStatus } from './task.model';
+import { TaskLabel } from './task-label.entity';
 
 @Entity()
 export class Task {
@@ -31,6 +33,11 @@ export class Task {
     default: TaskStatus.OPEN,
   })
   status: TaskStatus;
+
+  @OneToMany(() => TaskLabel, (label) => label.task, {
+    cascade: true,
+  })
+  labels: TaskLabel[];
 
   @CreateDateColumn()
   createdAt: Date;
