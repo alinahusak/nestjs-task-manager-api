@@ -44,6 +44,14 @@ jspm_packages/
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 
+# compiled output
+/dist
+/build
+
+# Local editor folders
+.claude/
+.cursor/
+
 # TypeScript cache
 *.tsbuildinfo
 

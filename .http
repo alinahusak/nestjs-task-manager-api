@@ -1,0 +1,54 @@
+### Variables
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### The basic request
+GET {{baseUrl}}
+
+### Get all tasks
+GET {{baseUrl}}/tasks
+
+### Get one task
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### Create new task
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "Learn NestJS",
+  "description": "Complete the NestJS course",
+  "status": "OPEN"
+}
+
+### Set the task id
+@taskId = {{ createTask.response.body.id }}
+
+### Validation error - status is incorrect
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "description": "Complete the NestJS course",
+  "status": "XXX"
+}
+
+### Update the task status
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Invalid status transition
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+  "status": "OPEN"
+}
+
+### Deleting a task
+DELETE {{baseUrl}}/tasks/{{taskId}}
