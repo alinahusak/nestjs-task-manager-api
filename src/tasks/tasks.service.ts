@@ -1,35 +1,35 @@
 import { Injectable } from '@nestjs/common';
-import { randomUUID } from 'crypto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreateTaskDto } from './create-task.dto';
 import { UpdateTaskDto } from './update-task.dto';
 import { WrongTaskStatusException } from './exceptions/wrong-task-status.exception';
-import { Task, TaskStatus } from './task.model';
+import { Task } from './task.entity';
+import { TaskStatus } from './task.model';
 
 @Injectable()
 export class TasksService {
-  private tasks: Task[] = [];
+  constructor(
+    @InjectRepository(Task)
+    private readonly tasksRepository: Repository<Task>,
+  ) {}
 
-  public findAll(): Task[] {
-    return this.tasks;
+  public async findAll(): Promise<Task[]> {
+    return await this.tasksRepository.find();
   }
 
-  public findOne(id: string): Task | undefined {
-    return this.tasks.find((task) => task.id === id);
+  public async findOne(id: string): Promise<Task | null> {
+    return await this.tasksRepository.findOneBy({ id });
   }
 
-  public createTask(createTaskDto: CreateTaskDto): Task {
-    const task: Task = {
-      id: randomUUID(),
-      title: createTaskDto.title,
-      description: createTaskDto.description,
-      status: createTaskDto.status,
-    };
-
-    this.tasks.push(task);
-    return task;
+  public async createTask(createTaskDto: CreateTaskDto): Promise<Task> {
+    return await this.tasksRepository.save(createTaskDto);
   }
 
-  public updateTask(task: Task, updateTaskDto: UpdateTaskDto): Task {
+  public async updateTask(
+    task: Task,
+    updateTaskDto: UpdateTaskDto,
+  ): Promise<Task> {
     if (
       updateTaskDto.status &&
       !this.isValidStatusTransition(task.status, updateTaskDto.status)
@@ -38,11 +38,11 @@ export class TasksService {
     }
 
     Object.assign(task, updateTaskDto);
-    return task;
+    return await this.tasksRepository.save(task);
   }
 
-  public deleteTask(id: string): void {
-    this.tasks = this.tasks.filter((task) => task.id !== id);
+  public async deleteTask(task: Task): Promise<void> {
+    await this.tasksRepository.remove(task);
   }
 
   private isValidStatusTransition(
